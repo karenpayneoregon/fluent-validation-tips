@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "name": "BasePersonValidator.cs",
+      "path": "ValidationLibrary1\\Validators\\BasePersonValidator.cs"
+    },
+    {
+      "name": "PersonValidator.cs",
+      "path": "IncludeRuleSetsApp\\Validators\\PersonValidator.cs"
+    }
+  ]
+}
