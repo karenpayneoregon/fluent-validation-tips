@@ -8,6 +8,7 @@ namespace TaxpayerLibrary.Models;
 
 public partial class Taxpayer
 {
+    private string _ssn = string.Empty;
     public int Id { get; set; }
 
     [Display(Name = "First name")]
@@ -17,7 +18,21 @@ public partial class Taxpayer
     public string LastName { get; set; }
 
     [Display(Name = "Social Security Number")]
-    public string SSN { get; set; }
+    [Required]
+    [RegularExpression(@"^\d{3}-\d{2}-\d{4}$", ErrorMessage = "Invalid SSN format.")]
+    public string SSN
+    {
+        get => _ssn;
+        set
+        {
+            var digits = value?.Replace("-", "") ?? "";
+
+            _ssn = digits.Length == 9 &&
+                   digits.All(char.IsAsciiDigit)
+                ? $"{digits[..3]}-{digits[3..5]}-{digits[5..]}"
+                : value ?? "";
+        }
+    }
 
     [NotMapped]
     public string SSN1 { get; set; }

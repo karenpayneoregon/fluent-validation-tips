@@ -1,4 +1,5 @@
-﻿using NorthWindLibrary.Data;
+﻿using System.Globalization;
+using NorthWindLibrary.Data;
 using NorthWindLibrary.Models;
 
 namespace NorthWindLibrary.Classes;
@@ -12,10 +13,11 @@ public static class ValidationHelpers
     /// <returns></returns>
     public static bool UniqueName(Categories category, string name)
     {
-        Context context = new Context();
+        Context context = new();
         var categoryItem = context.Categories.AsEnumerable()
             .SingleOrDefault(cat =>
-                string.Equals(cat.CategoryName.ToLower(), name.ToLower(), StringComparison.OrdinalIgnoreCase));
+                string.Equals(cat.CategoryName.ToLower(CultureInfo.InvariantCulture), 
+                    name.ToLower(CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase));
 
         if (categoryItem == null)
         {

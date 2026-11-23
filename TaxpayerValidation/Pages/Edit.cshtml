@@ -24,7 +24,12 @@
             </div>
             <div class="form-group">
                 <label asp-for="Taxpayer.SSN" class="control-label" for="ssn"></label>
-                <input asp-for="Taxpayer.SSN" class="form-control" id="ssn" />
+                <input asp-for="Taxpayer.SSN" 
+                       placeholder="XXX-XX-XXXX"
+                       maxlength="11"
+                       autocomplete="off"
+                       class="form-control" 
+                       id="ssn" />
                 <span asp-validation-for="Taxpayer.SSN" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -60,20 +65,20 @@
     }
 
     <script type="text/javascript">
-        $('#ssn').keyup(function () {
-            var val = this.value.replace(/\D/g, '');
-            val = val.replace(/^(\d{3})/, '$1-');
-            val = val.replace(/-(\d{2})/, '-$1-');
-            val = val.replace(/(\d)-(\d{4}).*/, '$1-$2');
-            this.value = val;
-        });
+        // $('#ssn').keyup(function () {
+        //     var val = this.value.replace(/\D/g, '');
+        //     val = val.replace(/^(\d{3})/, '$1-');
+        //     val = val.replace(/-(\d{2})/, '-$1-');
+        //     val = val.replace(/(\d)-(\d{4}).*/, '$1-$2');
+        //     this.value = val;
+        // });
 
-        document.addEventListener("DOMContentLoaded", () => {
-            var val = document.getElementById("ssn").value.replace(/\D/g, '');
-            val = val.replace(/^(\d{3})/, '$1-');
-            val = val.replace(/-(\d{2})/, '-$1-');
-            val = val.replace(/(\d)-(\d{4}).*/, '$1-$2');
-            document.getElementById("ssn").value = val;
-        });
+        // document.addEventListener("DOMContentLoaded", () => {
+        //     var val = document.getElementById("ssn").value.replace(/\D/g, '');
+        //     val = val.replace(/^(\d{3})/, '$1-');
+        //     val = val.replace(/-(\d{2})/, '-$1-');
+        //     val = val.replace(/(\d)-(\d{4}).*/, '$1-$2');
+        //     document.getElementById("ssn").value = val;
+        // });
     </script>
 }
