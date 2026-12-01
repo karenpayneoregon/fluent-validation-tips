@@ -73,4 +73,3 @@ public CreateModel(Data.Context context, IValidator<Person> validator)
 
 Run the app, try creating a new Person with missing properties for, in this case Person.
 
-:pushpin:  For practice, implement the above in the Edit Page.
